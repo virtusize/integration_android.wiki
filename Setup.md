@@ -1,0 +1,75 @@
+
+# Initialisation
+Initialise Virtusize object in your Application class's `onCreate` method using your API key and environment. The environment is the region you are running the integration from, either `VirtusizeEnvironment.STAGING`,  `VirtusizeEnvironment.GLOBAL`, `VirtusizeEnvironment.JAPAN` or `VirtusizeEnvironment.KOREA`
+* Kotlin
+	~~~~
+	lateinit var Virtusize: Virtusize
+	    override fun onCreate() {
+	        super.onCreate()
+	        Virtusize = VirtusizeBuilder().init(this)
+	            .setApiKey(api_key)
+	            .setEnv(VirtusizeEnvironment.STAGING)
+	            .build()
+	    }
+	~~~~
+* Java
+	~~~~
+	Virtusize Virtusize;
+	@Override
+	public void onCreate() {
+	   super.onCreate();
+	   Virtusize = new VirtusizeBuilder()
+	           .init(this)
+	           .setApiKey(api_key)
+	           .setEnv(VirtusizeEnvironment.STAGING)
+	           .build();
+	~~~~
+# Add button to layout
+Add Virtusize button in your activity's XML layout file
+~~~~
+   <com.virtusize.libsource.ui.FitIllustratorButton
+       android:id="@+id/exampleFitButton"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content" />
+~~~~
+# Setup button
+Inside your activity, setup the Fit Illustrator button using product details by passing a `imageUrl` of the product in order to populate the comparison view and passing in an `externalId` that will be used to reference that product in our API
+* Kotlin
+	~~~~
+	(application as App)
+	.Virtusize
+	.setupFitButton(
+	    fitIllustratorButton = exampleFitButton,
+	    virtusizeProduct = VirtusizeProduct(externalId = "694", imageUrl = "http://simage-kr.uniqlo.com/goods/31/12/11/71/414571_COL_COL02_570.jpg"))
+	~~~~
+* Java
+	~~~~
+	FitIllustratorButton fitIllustratorButton;
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+	    super.onCreate(savedInstanceState);
+	    setContentView(R.layout.activity_main);
+	    fitIllustratorButton = findViewById(R.id.exampleFitButton);
+	    App app = (App) getApplication();
+	    app.Virtusize.setupFitButton(fitIllustratorButton, new VirtusizeProduct("694", "https://www.publicdomainpictures.net/pictures/120000/velka/dress-1950-vintage-style.jpg"));
+        }
+	~~~~
+# Apply style to fit illustrator button
+* Kotlin
+	~~~~
+	exampleFitButton.applyStyle(VirtusizeButtonStyle.DEFAULT_STYLE)
+	~~~~
+* Java
+	~~~~
+	fitIllustratorButton.applyStyle(VirtusizeButtonStyle.DEFAULT_STYLE);
+	~~~~
+# Close fit illustrator widget manually
+* Kotlin
+	~~~~
+	exampleFitButton.dismissFitIllustratorView()
+	~~~~
+
+* Java
+	~~~~
+	fitIllustratorButton.dismissFitIllustratorView();
+	~~~~
