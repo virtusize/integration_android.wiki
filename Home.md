@@ -1,1 +1,1 @@
-Welcome to the integration_android wiki!
+Setup: https://github.com/virtusize/integration_android/wiki/Setup
