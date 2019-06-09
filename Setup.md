@@ -2,7 +2,7 @@
 # Initialisation
 Initialise Virtusize object in your Application class's `onCreate` method using your API key and environment. The environment is the region you are running the integration from, either `VirtusizeEnvironment.STAGING`,  `VirtusizeEnvironment.GLOBAL`, `VirtusizeEnvironment.JAPAN` or `VirtusizeEnvironment.KOREA`
 * Kotlin
-	~~~~
+	~~~~kotlin
 	lateinit var Virtusize: Virtusize
 	    override fun onCreate() {
 	        super.onCreate()
@@ -13,7 +13,7 @@ Initialise Virtusize object in your Application class's `onCreate` method using 
 	    }
 	~~~~
 * Java
-	~~~~
+	~~~~java
 	Virtusize Virtusize;
 	@Override
 	public void onCreate() {
@@ -26,7 +26,7 @@ Initialise Virtusize object in your Application class's `onCreate` method using 
 	~~~~
 # Add button to layout
 Add Virtusize button in your activity's XML layout file
-~~~~
+~~~~xml
    <com.virtusize.libsource.ui.FitIllustratorButton
        android:id="@+id/exampleFitButton"
        android:layout_width="wrap_content"
@@ -35,7 +35,7 @@ Add Virtusize button in your activity's XML layout file
 # Setup button
 Inside your activity, setup the Fit Illustrator button using product details by passing a `imageUrl` of the product in order to populate the comparison view and passing in an `externalId` that will be used to reference that product in our API
 * Kotlin
-	~~~~
+	~~~~kotlin
 	(application as App)
 	.Virtusize
 	.setupFitButton(
@@ -43,7 +43,7 @@ Inside your activity, setup the Fit Illustrator button using product details by 
 	    virtusizeProduct = VirtusizeProduct(externalId = "694", imageUrl = "http://simage-kr.uniqlo.com/goods/31/12/11/71/414571_COL_COL02_570.jpg"))
 	~~~~
 * Java
-	~~~~
+	~~~~java
 	FitIllustratorButton fitIllustratorButton;
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -56,21 +56,21 @@ Inside your activity, setup the Fit Illustrator button using product details by 
 	~~~~
 # Apply style to fit illustrator button
 * Kotlin
-	~~~~
+	~~~~kotlin
 	exampleFitButton.applyStyle(VirtusizeButtonStyle.DEFAULT_STYLE)
 	~~~~
 * Java
-	~~~~
+	~~~~java
 	fitIllustratorButton.applyStyle(VirtusizeButtonStyle.DEFAULT_STYLE);
 	~~~~
 # Close fit illustrator widget manually
 * Kotlin
-	~~~~
+	~~~~kotlin
 	exampleFitButton.dismissFitIllustratorView()
 	~~~~
 
 * Java
-	~~~~
+	~~~~java
 	fitIllustratorButton.dismissFitIllustratorView();
 	~~~~
 # Setup Virtusize Message Handler
