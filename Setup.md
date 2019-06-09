@@ -73,3 +73,52 @@ Inside your activity, setup the Fit Illustrator button using product details by 
 	~~~~
 	fitIllustratorButton.dismissFitIllustratorView();
 	~~~~
+# Setup Virtusize Message Handler
+* Kotlin
+	~~~~kotlin
+	private val activityMessageHandler = object : VirtusizeMessageHandler {
+        override fun virtusizeControllerShouldClose(fitIllustratorButton: FitIllustratorButton) {
+            
+        }
+
+        override fun onEvent(fitIllustratorButton: FitIllustratorButton?, event: VirtusizeEvents) {
+            
+        }
+
+        override fun onError(fitIllustratorButton: FitIllustratorButton?, error: VirtusizeError) {
+            
+        }
+    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        //...
+        // Register message handler to listen to events from Virtusize
+        (application as App)
+            .Virtusize.registerMessageHandler(activityMessageHandler)
+        //...
+    }
+	~~~~
+
+* Java
+	~~~~java
+	@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        //...
+        App app = (App) getApplication();
+        app.Virtusize.registerMessageHandler(new VirtusizeMessageHandler() {
+            @Override
+            public void virtusizeControllerShouldClose(@NonNull FitIllustratorButton fitIllustratorButton) {
+                Log.i(TAG, "Close fit illustrator");
+            }
+
+            @Override
+            public void onEvent(FitIllustratorButton fitIllustratorButton, @NonNull VirtusizeEvents event) {
+                Log.i(TAG, VirtusizeEventKt.getEventName(event));
+            }
+
+            @Override
+            public void onError(FitIllustratorButton fitIllustratorButton, @NonNull VirtusizeError error) {
+                Log.e(TAG, VirtusizeErrorKt.message(error));
+            }
+        });
+    }
+	~~~~
