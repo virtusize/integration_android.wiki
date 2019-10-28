@@ -25,12 +25,21 @@ Initialise Virtusize object in your Application class's `onCreate` method using 
 	           .build();
 	~~~~
 # Add button to layout
-Add Virtusize button in your activity's XML layout file
+Add Virtusize button in your activity's XML layout file. Style of the button can be one of the two default available styles **DefaultStyleBlueJapanese**, **DefaultStyleBlackEnglish** or use any other button styles and/or define attributes like text, height, width, etc on the FitIllustratorButton
 ~~~~xml
-   <com.virtusize.libsource.ui.FitIllustratorButton
-       android:id="@+id/exampleFitButton"
-       android:layout_width="wrap_content"
-       android:layout_height="wrap_content" />
+    <com.virtusize.libsource.ui.FitIllustratorButton
+        android:id="@+id/exampleFitButton"
+        style="@style/DefaultStyleBlueJapanese" />
+~~~~
+    
+or
+~~~~xml
+    <com.virtusize.libsource.ui.FitIllustratorButton
+        android:id="@+id/exampleFitButton"
+        style="@style/Widget.AppCompat.Button.Colored"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/fit_button_text" />
 ~~~~
 # Setup button
 Inside your activity, setup the Fit Illustrator button using product details by passing a `imageUrl` of the product in order to populate the comparison view and passing in an `externalId` that will be used to reference that product in our API
@@ -53,15 +62,6 @@ Inside your activity, setup the Fit Illustrator button using product details by 
 	    App app = (App) getApplication();
 	    app.Virtusize.setupFitButton(fitIllustratorButton, new VirtusizeProduct("694", "https://www.publicdomainpictures.net/pictures/120000/velka/dress-1950-vintage-style.jpg"));
         }
-	~~~~
-# Apply style to fit illustrator button
-* Kotlin
-	~~~~kotlin
-	exampleFitButton.applyStyle(VirtusizeButtonStyle.DEFAULT_STYLE)
-	~~~~
-* Java
-	~~~~java
-	fitIllustratorButton.applyStyle(VirtusizeButtonStyle.DEFAULT_STYLE);
 	~~~~
 # Close fit illustrator widget manually
 * Kotlin
@@ -121,4 +121,4 @@ Inside your activity, setup the Fit Illustrator button using product details by 
             }
         });
     }
-	~~~~
+    ~~~~
