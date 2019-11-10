@@ -74,6 +74,7 @@ Inside your activity, setup the Fit Illustrator button using product details by 
 	fitIllustratorButton.dismissFitIllustratorView();
 	~~~~
 # Setup Virtusize Message Handler
+Please do not forget to unregister message handler in activity or fragment's lifecycle method before it dies or is remived. See  next section on how to.
 * Kotlin
 	~~~~kotlin
 	private val activityMessageHandler = object : VirtusizeMessageHandler {
@@ -121,4 +122,26 @@ Inside your activity, setup the Fit Illustrator button using product details by 
             }
         });
     }
+    ~~~~
+
+# Unregister Virtusize Message Handler
+A message handler is tied to an activity or fragment's lifecycle but Virtusize library object is tied to application's lifecycle. So if you forget to unregister message handler then it will keep lisening to events even after activity is dead or fragment has been removed. In case of activity depending on wherein the lifecycle did you register message handler you may need to unregister it in your onPause or onStop method before super method is called. Similarly in case of fragment.
+* Kotlin
+	~~~~kotlin
+	private val activityMessageHandler: VirtusizeMessageHandler
+        override fun onPause() {
+            // Always un register message handler in onPause() or depending on implementation onStop().
+            (application as App)
+                .Virtusize.unregisterMessageHandler(activityMessageHandler)
+             super.onPause()
+        }
+	~~~~
+
+* Java
+	~~~~java
+	@Override
+        protected void onPause() {
+            app.Virtusize.unregisterMessageHandler(virtusizeMessageHandler);
+            super.onPause();
+        }
     ~~~~
