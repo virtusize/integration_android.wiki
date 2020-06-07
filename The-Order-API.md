@@ -1,3 +1,5 @@
+The order API enables Virtusize to show your customers the items they have recently purchased as part of their `Purchase History`, and use those items to compare with new items they want to buy.
+
 #### Table of Contents
 
 [1. Initialization](#1-initialization)
