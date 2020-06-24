@@ -139,8 +139,9 @@ app.Virtusize.sendOrder(order,
         // This error callback is optional and gets called when an error occurs when the app is sending the order
         new ErrorResponseHandler() {
             @Override
-            public void onError(@NonNull VirtusizeError error) {
+             public void onError(@Nullable Integer errorCode, @Nullable String errorMessage, @NotNull VirtusizeError error) {
                 Log.e(TAG, VirtusizeErrorKt.message(error));
             }
-});
+        }
+);
 ~~~~
