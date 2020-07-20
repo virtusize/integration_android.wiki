@@ -1,26 +1,5 @@
-## Installation
-
-- In your root `build.gradle` file, add below dependency:
-
-  ```groovy
-  allprojects {
-      repositories {
-          maven { url 'https://jitpack.io' }
-      }
-  }
-  ```
-
-- In your app `build.gradle` file, add below dependencies:
-
-  ```groovy
-  dependencies {
-      implementation 'com.github.virtusize:integration_android:2.0'
-  }
-  ```
-
-## Setup
-
-1. Initialize Virtusize object in your Application class's `onCreate` method using the `VirtusizeBuilder` to set up the configuration. Possible configuration methods are shown as the following table: 
+# Initialisation
+Initialize Virtusize object in your Application class's `onCreate` method using the **VirtusizeBuilder** to set up the configuration. Possible configuration methods are shown as the following table: 
 
    **VirtusizeBuilder**
 
@@ -84,16 +63,32 @@
                        .setDetailsPanelCards(Arrays.asList(VirtusizeInfoCategory.BRAND_SIZING, VirtusizeInfoCategory.GENERAL_FIT))
                        .build();
        ```
+# Add button to layout
+Add Virtusize button in your activity's XML layout file. You can use the default button style we provide by setting up `app:virtusizeButtonStyle="default_style"` in XML or programmatically.
 
-2. Add Virtusize button in your activity's XML layout file. You can use the default button style we provide by setting up `app:virtusizeButtonStyle="default_style"` or you use any other button styles and/or define attributes like text, height, width, etc on the VirtusizeButton
+   - XML
 
-   ```xml
-   <com.virtusize.libsource.ui.VirtusizeButton
-       android:id="@+id/exampleVirtusizeButton"
-       app:virtusizeButtonStyle="default_style" />
-   ```
+     ```xml
+     <com.virtusize.libsource.ui.VirtusizeButton
+         android:id="@+id/exampleVirtusizeButton"
+         app:virtusizeButtonStyle="default_style"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content" />
+     ```
 
-   or
+   - Kotlin
+
+     ```kotlin
+     exampleVirtusizeButton.buttonStyle = VirtusizeButtonStyle.DEFAULT_STYLE
+     ```
+
+   - Java
+
+     ```java
+     virtusizeButton.setButtonStyle(VirtusizeButtonStyle.DEFAULT_STYLE);
+     ```
+
+   You can also use any other button styles and/or define attributes like text, height, width, etc on the VirtusizeButton.
 
    ```xml
    <com.virtusize.libsource.ui.VirtusizeButton
@@ -101,10 +96,10 @@
        style="@style/Widget.AppCompat.Button.Colored"
        android:layout_width="wrap_content"
        android:layout_height="wrap_content"
-       android:text="@string/fit_button_text" />
+       android:text="@string/virtusize_button_text" />
    ```
-
-3. Inside your activity, setup the Fit Illustrator button using product details by passing a `imageUrl` of the product in order to populate the comparison view and passing in an `externalId` that will be used to reference that product in our API
+# Setup button
+Inside your activity, setup the Virtusize button using product details by passing a `imageUrl` of the product in order to populate the comparison view and passing in an `externalId` that will be used to reference that product in our API
 
    - Kotlin
 
@@ -129,3 +124,86 @@
          app.Virtusize.setupVirtusizeButton(virtusizeButton, new VirtusizeProduct("694", "https://www.publicdomainpictures.net/pictures/120000/velka/dress-1950-vintage-style.jpg"));
      }
      ```
+# Close the Virtusize widget manually
+* Kotlin
+	~~~~kotlin
+	exampleVirtusizeButton.dismissVirtusizeView()
+	~~~~
+
+* Java
+	~~~~java
+	exampleVirtusizeButton.dismissVirtusizeView();
+	~~~~
+# Setup Virtusize Message Handler
+Please do not forget to unregister message handler in activity or fragment's lifecycle method before it dies or is removed. See next section on how to.
+* Kotlin
+	~~~~kotlin
+	private val activityMessageHandler = object : VirtusizeMessageHandler {
+        override fun virtusizeControllerShouldClose(virtusizeButton: VirtusizeButton) {
+            Log.i(TAG, "Close Virtusize View")
+            virtusizeButton.dismissVirtusizeView()
+        }
+
+        override fun onEvent(virtusizeButton: VirtusizeButton?, event: VirtusizeEvent) {
+            Log.i(TAG, event.name)
+        }
+
+        override fun onError(virtusizeButton: VirtusizeButton?, errorType: VirtusizeError) {
+            Log.e(TAG, errorType.message)
+        }
+    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        //...
+        // Register message handler to listen to events from Virtusize
+        (application as App)
+            .Virtusize.registerMessageHandler(activityMessageHandler)
+        //...
+    }
+	~~~~
+
+* Java
+	~~~~java
+	@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        //...
+        App app = (App) getApplication();
+        app.Virtusize.registerMessageHandler(new VirtusizeMessageHandler() {
+            @Override
+            public void virtusizeControllerShouldClose(@NotNull VirtusizeButton virtusizeButton) {
+                Log.i(TAG, "Close Virtusize View");
+            }
+
+            @Override
+            public void onEvent(@org.jetbrains.annotations.Nullable VirtusizeButton virtusizeButton, @NotNull VirtusizeEvent event) {
+                Log.i(TAG, event.getName());
+            }
+
+            @Override
+            public void onError(VirtusizeButton virtusizeButton, @NonNull VirtusizeError error) {
+                Log.e(TAG, error.getMessage());
+            }
+        });
+    }
+    ~~~~
+
+# Unregister Virtusize Message Handler
+A message handler is tied to an activity or fragment's lifecycle but Virtusize library object is tied to application's lifecycle. So if you forget to unregister message handler then it will keep listening to events even after activity is dead or fragment has been removed. In case of activity depending on where in the lifecycle did you register message handler you may need to unregister it in your onPause or onStop method before super method is called. Follow same guidelines in case of fragment as well.
+* Kotlin
+	~~~~kotlin
+	private val activityMessageHandler: VirtusizeMessageHandler
+        override fun onPause() {
+            // Always un register message handler in onPause() or depending on implementation onStop().
+            (application as App)
+                .Virtusize.unregisterMessageHandler(activityMessageHandler)
+             super.onPause()
+        }
+	~~~~
+
+* Java
+	~~~~java
+	@Override
+        protected void onPause() {
+            app.Virtusize.unregisterMessageHandler(virtusizeMessageHandler);
+            super.onPause();
+        }
+    ~~~~
