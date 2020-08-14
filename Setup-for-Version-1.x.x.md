@@ -78,15 +78,15 @@ Please do not forget to unregister message handler in activity or fragment's lif
 	~~~~kotlin
 	private val activityMessageHandler = object : VirtusizeMessageHandler {
         override fun virtusizeControllerShouldClose(fitIllustratorButton: FitIllustratorButton) {
-            
+            Log.i(TAG, "Close fit illustrator")
         }
 
         override fun onEvent(fitIllustratorButton: FitIllustratorButton?, event: VirtusizeEvents) {
-            
+            Log.i(TAG, event.getEventName())
         }
 
         override fun onError(fitIllustratorButton: FitIllustratorButton?, error: VirtusizeError) {
-            
+            Log.e(TAG, error.message)
         }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -117,7 +117,7 @@ Please do not forget to unregister message handler in activity or fragment's lif
 
             @Override
             public void onError(FitIllustratorButton fitIllustratorButton, @NonNull VirtusizeError error) {
-                Log.e(TAG, VirtusizeErrorKt.message(error));
+                Log.e(TAG, error.getMessage());
             }
         });
     }
