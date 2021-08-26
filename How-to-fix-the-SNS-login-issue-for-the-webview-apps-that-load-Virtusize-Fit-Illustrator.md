@@ -1,3 +1,6 @@
+# The Reason of the Fix
+The Android WebView blocks popup windows by default, so the SNS login popup window in a WebView has to be handled properly in the code.
+
 # Step 1. SDK integration
 ## Requirements
 
@@ -32,7 +35,7 @@ dependencies {
 
 # Step 2
 
-#### Solution 1: Replace `WebView` with **`VirtusizeFitIllustratorWebView`**
+#### Solution 1: Replace your `WebView` that loads Virtusize Fit Illustrator with **`VirtusizeFitIllustratorWebView`**
 or
 #### Solution 2: Use the original `WebView` and implement the code below _only if the `Webview` doesn't set SupportMultipleWindows to true_
 ```Kotlin
@@ -67,3 +70,6 @@ webView.webViewClient = object : WebViewClient() {
     }
 }
 ```
+
+## Solution 3: Use the original `WebView` and implement the code below if the `Webview` sets SupportMultipleWindows to true
+WIP
