@@ -29,7 +29,7 @@ webView.webViewClient = object : WebViewClient() {
     ): Boolean {
         request?.let {
             if (request.isFitIllustratorURL) {
-                VirtusizeFitIllustratorFragment.launch(context, request.urlString)
+                VirtusizeFitIllustratorFragment.launch(context, request.url.toString())
                 return true
             }
         }
