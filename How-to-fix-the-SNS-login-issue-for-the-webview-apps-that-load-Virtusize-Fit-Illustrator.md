@@ -71,5 +71,5 @@ webView.webViewClient = object : WebViewClient() {
 }
 ```
 
-## Solution 3: Use the original `WebView` and implement the code below if the `Webview` sets SupportMultipleWindows to true
+#### Solution 3: Use the original `WebView` and implement the code below if the `Webview` sets SupportMultipleWindows to true
 WIP
