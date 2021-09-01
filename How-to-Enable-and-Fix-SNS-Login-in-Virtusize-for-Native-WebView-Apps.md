@@ -88,8 +88,10 @@ webView.settings.supportMultipleWindows()
 ```Kotlin
 webView.webViewClient = object : WebViewClient() {
        override fun onPageFinished(view: WebView?, url: String?) {
+           // Enable SNS buttons in Virtusize
            webView.evaluateJavascript("javascript:window.virtusizeSNSEnabled = true;", null)
-           super.onPageFinished(view, url)
+
+           // ..... Rest of your code
        }
 }
 
