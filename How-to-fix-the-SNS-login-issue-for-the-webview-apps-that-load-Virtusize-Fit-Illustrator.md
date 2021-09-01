@@ -10,9 +10,6 @@ The Android WebView blocks popup windows by default, so the SNS login popup wind
 
 ## Getting Started
 
-If you'd like to continue using the old Version 1.x.x, refer to the branch [v1](https://github.com/virtusize/integration_android/tree/v1).
-
-
 ### 1. Installation
 
 In your root `build.gradle` file, add the following dependency:
