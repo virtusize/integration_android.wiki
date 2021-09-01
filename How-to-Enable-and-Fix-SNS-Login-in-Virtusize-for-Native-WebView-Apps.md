@@ -91,7 +91,7 @@ webView.webViewClient = object : WebViewClient() {
            // Enable SNS buttons in Virtusize
            webView.evaluateJavascript("javascript:window.virtusizeSNSEnabled = true;", null)
 
-           // ..... Rest of your code
+           // ..... The rest of your code
        }
 }
 
@@ -137,7 +137,7 @@ webView.webChromeClient = object : WebChromeClient() {
             return true
         }
 
-        // ..... Rest of your code
+        // ..... The rest of your code
     }
 }
 
